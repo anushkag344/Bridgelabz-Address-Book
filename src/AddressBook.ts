@@ -7,11 +7,22 @@ export class AddressBook {
     // UC1
     addContact(contact: Contact): void {
 
-        this.contacts.push(contact);
-        console.log("Contact Added Successfully");
+    const isDuplicate = this.contacts.some(existingContact =>
+        existingContact.equals(contact)
+    );
+
+    if (isDuplicate) {
+
+        console.log("Duplicate Contact Found. Contact Not Added.");
+        return;
 
     }
 
+    this.contacts.push(contact);
+
+    console.log("Contact Added Successfully");
+
+}
     // UC2
     editContact(firstName: string, updatedContact: Contact): void {
 
