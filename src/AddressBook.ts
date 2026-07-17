@@ -4,10 +4,10 @@ export class AddressBook {
 
     contacts: Contact[] = [];
 
+    // UC1
     addContact(contact: Contact): void {
 
         this.contacts.push(contact);
-
         console.log("Contact Added Successfully");
 
     }
@@ -26,6 +26,46 @@ export class AddressBook {
         this.contacts.forEach(contact =>
             console.log(contact.toString())
         );
+
+    }
+
+    // UC2
+    editContact(firstName: string, updatedContact: Contact): void {
+
+        const index = this.contacts.findIndex(
+            contact => contact.firstName === firstName
+        );
+
+        if (index !== -1) {
+
+            this.contacts[index] = updatedContact;
+            console.log("Contact Updated Successfully");
+
+        } else {
+
+            console.log("Contact Not Found");
+
+        }
+
+    }
+
+    // UC3
+    deleteContact(firstName: string): void {
+
+        const index = this.contacts.findIndex(
+            contact => contact.firstName === firstName
+        );
+
+        if (index !== -1) {
+
+            this.contacts.splice(index, 1);
+            console.log("Contact Deleted Successfully");
+
+        } else {
+
+            console.log("Contact Not Found");
+
+        }
 
     }
 
