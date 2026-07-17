@@ -25,19 +25,22 @@ do {
     console.log("7. Display Address Books");
     console.log("8. Search Person By City");
     console.log("9. Search Person By State");
-    console.log("10. Exit");
+    console.log("10. View Persons By City");
+    console.log("11. View Persons By State");
+    console.log("12. Exit");
 
     choice = readline.questionInt("Enter Your Choice : ");
 
     switch (choice) {
 
-        case 1:
+        case 1: {
 
             const bookName = readline.question("Enter Address Book Name : ");
             system.createAddressBook(bookName);
             break;
+        }
 
-        case 2:
+        case 2: {
 
             const selectBook = readline.question("Enter Address Book Name : ");
 
@@ -55,8 +58,9 @@ do {
             }
 
             break;
+        }
 
-        case 3:
+        case 3: {
 
             const person = new Contact(
 
@@ -73,9 +77,13 @@ do {
 
             addressBook.addContact(person);
 
-            break;
+            // UC8
+            system.updateDictionary(person);
 
-        case 4:
+            break;
+        }
+
+        case 4: {
 
             const editName = readline.question("Enter First Name : ");
 
@@ -95,14 +103,16 @@ do {
             addressBook.editContact(editName, updatedPerson);
 
             break;
+        }
 
-        case 5:
+        case 5: {
 
             const deleteName = readline.question("Enter First Name : ");
 
             addressBook.deleteContact(deleteName);
 
             break;
+        }
 
         case 6:
 
@@ -116,23 +126,43 @@ do {
 
             break;
 
-        case 8:
+        case 8: {
 
             const city = readline.question("Enter City : ");
 
             system.searchPersonByCity(city);
 
             break;
+        }
 
-        case 9:
+        case 9: {
 
             const state = readline.question("Enter State : ");
 
             system.searchPersonByState(state);
 
             break;
+        }
 
-        case 10:
+        case 10: {
+
+            const city = readline.question("Enter City : ");
+
+            system.viewPersonsByCity(city);
+
+            break;
+        }
+
+        case 11: {
+
+            const state = readline.question("Enter State : ");
+
+            system.viewPersonsByState(state);
+
+            break;
+        }
+
+        case 12:
 
             console.log("Thank You");
             break;
@@ -140,7 +170,6 @@ do {
         default:
 
             console.log("Invalid Choice");
-
     }
 
-} while (choice !== 10);
+} while (choice !== 12);
