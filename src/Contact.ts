@@ -14,14 +14,14 @@ export class Contact {
     toString(): string {
 
         return `
-First Name : ${this.firstName}
-Last Name : ${this.lastName}
-Address : ${this.address}
-City : ${this.city}
-State : ${this.state}
-Zip : ${this.zip}
+First Name   : ${this.firstName}
+Last Name    : ${this.lastName}
+Address      : ${this.address}
+City         : ${this.city}
+State        : ${this.state}
+Zip          : ${this.zip}
 Phone Number : ${this.phoneNumber}
-Email : ${this.email}`;
+Email        : ${this.email}`;
 
     }
 
