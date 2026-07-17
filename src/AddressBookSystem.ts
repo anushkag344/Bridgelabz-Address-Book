@@ -43,5 +43,62 @@ export class AddressBookSystem {
         });
 
     }
+    searchPersonByCity(city: string): void {
+
+    let found = false;
+
+    this.addressBooks.forEach((addressBook, bookName) => {
+
+        addressBook.contacts.forEach(contact => {
+
+            if (contact.city.toLowerCase() === city.toLowerCase()) {
+
+                console.log("\nAddress Book : " + bookName);
+                console.log(contact.toString());
+
+                found = true;
+
+            }
+
+        });
+
+    });
+
+    if (!found) {
+
+        console.log("No Person Found in " + city);
+
+    }
+
+}
+
+searchPersonByState(state: string): void {
+
+    let found = false;
+
+    this.addressBooks.forEach((addressBook, bookName) => {
+
+        addressBook.contacts.forEach(contact => {
+
+            if (contact.state.toLowerCase() === state.toLowerCase()) {
+
+                console.log("\nAddress Book : " + bookName);
+                console.log(contact.toString());
+
+                found = true;
+
+            }
+
+        });
+
+    });
+
+    if (!found) {
+
+        console.log("No Person Found in " + state);
+
+    }
+
+}
 
 }

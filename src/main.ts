@@ -23,7 +23,9 @@ do {
     console.log("5. Delete Contact");
     console.log("6. Display Contacts");
     console.log("7. Display Address Books");
-    console.log("8. Exit");
+    console.log("8. Search Person By City");
+    console.log("9. Search Person By State");
+    console.log("10. Exit");
 
     choice = readline.questionInt("Enter Your Choice : ");
 
@@ -116,6 +118,22 @@ do {
 
         case 8:
 
+            const city = readline.question("Enter City : ");
+
+            system.searchPersonByCity(city);
+
+            break;
+
+        case 9:
+
+            const state = readline.question("Enter State : ");
+
+            system.searchPersonByState(state);
+
+            break;
+
+        case 10:
+
             console.log("Thank You");
             break;
 
@@ -125,4 +143,4 @@ do {
 
     }
 
-} while (choice !== 8);
+} while (choice !== 10);
