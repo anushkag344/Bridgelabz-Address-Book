@@ -1,6 +1,7 @@
 import * as readline from "readline-sync";
-import { Contact } from "./Contact";
-import { AddressBook } from "./AddressBook";
+// Use explicit .js extensions to match module resolution when compiled to JS
+import { Contact } from "./Contact.js";
+import { AddressBook } from "./AddressBook.js";
 
 console.log("Welcome to Address Book Program");
 
@@ -24,6 +25,7 @@ do {
         case 1:
 
             const person = new Contact(
+
                 readline.question("First Name : "),
                 readline.question("Last Name : "),
                 readline.question("Address : "),
@@ -32,9 +34,11 @@ do {
                 readline.questionInt("Zip : "),
                 readline.questionInt("Phone Number : "),
                 readline.question("Email : ")
+
             );
 
             addressBook.addContact(person);
+
             break;
 
         case 2:
@@ -42,6 +46,7 @@ do {
             const editName = readline.question("Enter First Name To Edit : ");
 
             const updatedPerson = new Contact(
+
                 editName,
                 readline.question("Last Name : "),
                 readline.question("Address : "),
@@ -50,9 +55,11 @@ do {
                 readline.questionInt("Zip : "),
                 readline.questionInt("Phone Number : "),
                 readline.question("Email : ")
+
             );
 
             addressBook.editContact(editName, updatedPerson);
+
             break;
 
         case 3:
@@ -60,21 +67,24 @@ do {
             const deleteName = readline.question("Enter First Name To Delete : ");
 
             addressBook.deleteContact(deleteName);
+
             break;
 
         case 4:
 
             addressBook.displayContacts();
+
             break;
 
         case 5:
 
-            console.log("Thank You");
+            console.log("Thank You...");
             break;
 
         default:
 
             console.log("Invalid Choice");
+
     }
 
 } while (choice !== 5);

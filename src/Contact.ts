@@ -15,13 +15,14 @@ export class Contact {
 
         return `
 First Name : ${this.firstName}
-Last Name  : ${this.lastName}
-Address    : ${this.address}
-City       : ${this.city}
-State      : ${this.state}
-Zip        : ${this.zip}
-Phone      : ${this.phoneNumber}
-Email      : ${this.email}`;
+Last Name : ${this.lastName}
+Address : ${this.address}
+City : ${this.city}
+State : ${this.state}
+Zip : ${this.zip}
+Phone Number : ${this.phoneNumber}
+Email : ${this.email}`;
+
     }
 
 }
