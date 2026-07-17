@@ -28,14 +28,10 @@ export class AddressBook {
         );
 
         if (index !== -1) {
-
             this.contacts[index] = updatedContact;
             console.log("Contact Updated Successfully");
-
         } else {
-
             console.log("Contact Not Found");
-
         }
 
     }
@@ -48,14 +44,10 @@ export class AddressBook {
         );
 
         if (index !== -1) {
-
             this.contacts.splice(index, 1);
             console.log("Contact Deleted Successfully");
-
         } else {
-
             console.log("Contact Not Found");
-
         }
 
     }
@@ -64,30 +56,24 @@ export class AddressBook {
     displayContacts(): void {
 
         if (this.contacts.length === 0) {
-
             console.log("Address Book is Empty");
             return;
-
         }
 
         console.log("\n------ Contact List ------");
 
         this.contacts.forEach(contact => {
-
             console.log(contact.toString());
-
         });
 
     }
 
-    // UC10
+    // UC10 - Sort By Name
     sortByName(): void {
 
         if (this.contacts.length === 0) {
-
             console.log("Address Book is Empty");
             return;
-
         }
 
         this.contacts.sort((a, b) =>
@@ -95,7 +81,57 @@ export class AddressBook {
         );
 
         console.log("\nContacts Sorted By Name");
+        this.displayContacts();
 
+    }
+
+    // UC11 - Sort By City
+    sortByCity(): void {
+
+        if (this.contacts.length === 0) {
+            console.log("Address Book is Empty");
+            return;
+        }
+
+        this.contacts.sort((a, b) =>
+            a.city.localeCompare(b.city)
+        );
+
+        console.log("\nContacts Sorted By City");
+        this.displayContacts();
+
+    }
+
+    // UC11 - Sort By State
+    sortByState(): void {
+
+        if (this.contacts.length === 0) {
+            console.log("Address Book is Empty");
+            return;
+        }
+
+        this.contacts.sort((a, b) =>
+            a.state.localeCompare(b.state)
+        );
+
+        console.log("\nContacts Sorted By State");
+        this.displayContacts();
+
+    }
+
+    // UC11 - Sort By Zip
+    sortByZip(): void {
+
+        if (this.contacts.length === 0) {
+            console.log("Address Book is Empty");
+            return;
+        }
+
+        this.contacts.sort((a, b) =>
+            a.zip - b.zip
+        );
+
+        console.log("\nContacts Sorted By Zip");
         this.displayContacts();
 
     }
