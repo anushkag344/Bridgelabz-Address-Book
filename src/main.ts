@@ -15,7 +15,7 @@ let choice: number;
 
 do {
 
-    console.log("\n===== ADDRESS BOOK MENU =====");
+    console.log("\n========== ADDRESS BOOK MENU ==========");
     console.log("1. Create Address Book");
     console.log("2. Select Address Book");
     console.log("3. Add Contact");
@@ -27,7 +27,9 @@ do {
     console.log("9. Search Person By State");
     console.log("10. View Persons By City");
     console.log("11. View Persons By State");
-    console.log("12. Exit");
+    console.log("12. Count Persons By City");
+    console.log("13. Count Persons By State");
+    console.log("14. Exit");
 
     choice = readline.questionInt("Enter Your Choice : ");
 
@@ -77,7 +79,6 @@ do {
 
             addressBook.addContact(person);
 
-            // UC8
             system.updateDictionary(person);
 
             break;
@@ -114,17 +115,19 @@ do {
             break;
         }
 
-        case 6:
+        case 6: {
 
             addressBook.displayContacts();
 
             break;
+        }
 
-        case 7:
+        case 7: {
 
             system.displayAddressBooks();
 
             break;
+        }
 
         case 8: {
 
@@ -162,14 +165,34 @@ do {
             break;
         }
 
-        case 12:
+        case 12: {
 
-            console.log("Thank You");
+            const city = readline.question("Enter City : ");
+
+            system.countByCity(city);
+
             break;
+        }
+
+        case 13: {
+
+            const state = readline.question("Enter State : ");
+
+            system.countByState(state);
+
+            break;
+        }
+
+        case 14: {
+
+            console.log("Thank You!");
+            break;
+        }
 
         default:
 
             console.log("Invalid Choice");
+
     }
 
-} while (choice !== 12);
+} while (choice !== 14);
