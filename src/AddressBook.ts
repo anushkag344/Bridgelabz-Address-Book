@@ -4,25 +4,26 @@ export class AddressBook {
 
     contacts: Contact[] = [];
 
-    // UC1
+    // UC1 & UC6
     addContact(contact: Contact): void {
 
-    const isDuplicate = this.contacts.some(existingContact =>
-        existingContact.equals(contact)
-    );
+        const isDuplicate = this.contacts.some(existingContact =>
+            existingContact.equals(contact)
+        );
 
-    if (isDuplicate) {
+        if (isDuplicate) {
 
-        console.log("Duplicate Contact Found. Contact Not Added.");
-        return;
+            console.log("Duplicate Contact Found. Contact Not Added.");
+            return;
+
+        }
+
+        this.contacts.push(contact);
+
+        console.log("Contact Added Successfully");
 
     }
 
-    this.contacts.push(contact);
-
-    console.log("Contact Added Successfully");
-
-}
     // UC2
     editContact(firstName: string, updatedContact: Contact): void {
 
@@ -78,6 +79,26 @@ export class AddressBook {
         this.contacts.forEach(contact =>
             console.log(contact.toString())
         );
+
+    }
+
+    // UC10
+    sortByName(): void {
+
+        if (this.contacts.length === 0) {
+
+            console.log("Address Book is Empty");
+            return;
+
+        }
+
+        this.contacts.sort((a, b) =>
+            a.firstName.localeCompare(b.firstName)
+        );
+
+        console.log("\nContacts Sorted By Name");
+
+        this.displayContacts();
 
     }
 
