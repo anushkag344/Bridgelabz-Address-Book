@@ -20,7 +20,11 @@
   "homepage": "https://github.com/anushkag344/Bridgelabz-Address-Book#readme",
   "devDependencies": {
     "@types/node": "^26.1.1",
+    "@types/readline-sync": "^1.4.8",
     "tsx": "^4.23.1",
     "typescript": "^7.0.2"
+  },
+  "dependencies": {
+    "readline-sync": "^1.4.10"
   }
 }
